@@ -1,0 +1,131 @@
+[
+  {
+    "id": "rbu-recruitments",
+    "institution": "Rabindra Bharati University",
+    "institution_type": "university",
+    "institution_sector": "government",
+    "location": "Kolkata",
+    "url": "https://rbu.ac.in/home/requitmentall",
+    "official_source": true,
+    "notes": "Official recruitment listing."
+  },
+  {
+    "id": "cu-home",
+    "institution": "University of Calcutta",
+    "institution_type": "university",
+    "institution_sector": "government",
+    "location": "Kolkata",
+    "url": "https://www.caluniv.ac.in/",
+    "official_source": true
+  },
+  {
+    "id": "presidency-announcements",
+    "institution": "Presidency University",
+    "institution_type": "university",
+    "institution_sector": "government",
+    "location": "Kolkata",
+    "url": "https://www.presiuniv.ac.in/",
+    "official_source": true
+  },
+  {
+    "id": "wbuhs-notice",
+    "institution": "West Bengal University of Health Sciences",
+    "institution_type": "university",
+    "institution_sector": "government",
+    "location": "Kolkata",
+    "url": "https://wbuhs.ac.in/Notice/",
+    "official_source": true
+  },
+  {
+    "id": "kalyani-home",
+    "institution": "University of Kalyani",
+    "institution_type": "university",
+    "institution_sector": "government",
+    "location": "Kalyani",
+    "url": "https://klyuniv.ac.in/",
+    "official_source": true
+  },
+  {
+    "id": "iiser-kolkata-faculty",
+    "institution": "Indian Institute of Science Education and Research Kolkata",
+    "institution_type": "university",
+    "institution_sector": "government",
+    "location": "Kalyani",
+    "url": "https://iiserkol.ac.in/faculty/",
+    "official_source": true
+  },
+  {
+    "id": "wbcsc-assistant-professor",
+    "institution": "West Bengal College Service Commission",
+    "institution_type": "college",
+    "institution_sector": "government",
+    "location": "West Bengal",
+    "url": "https://wbcsc.org.in/wbcsc/AsstProfLib.aspx",
+    "official_source": true,
+    "notes": "Government-aided college teaching recruitment portal."
+  },
+  {
+    "id": "wbssc-recruitment",
+    "institution": "West Bengal School Service Commission",
+    "institution_type": "school",
+    "institution_sector": "government",
+    "location": "West Bengal",
+    "url": "https://www.westbengalssc.com/otr/recruitment/",
+    "official_source": true,
+    "notes": "State school-teacher recruitment portal."
+  },
+  {
+    "id": "cambridge-school-careers",
+    "institution": "The Cambridge School, Calcutta",
+    "institution_type": "school",
+    "institution_sector": "private",
+    "location": "Kolkata",
+    "url": "https://thecambridgeschool.ac.in/resources/careers/",
+    "official_source": true
+  },
+  {
+    "id": "bbit-public-school-careers",
+    "institution": "BBIT Public School",
+    "institution_type": "school",
+    "institution_sector": "private",
+    "location": "Budge Budge",
+    "url": "https://bbitpublicschool.com/careers",
+    "official_source": true
+  },
+  {
+    "id": "neotia-university-academic-positions",
+    "institution": "The Neotia University",
+    "institution_type": "university",
+    "institution_sector": "private",
+    "location": "Sarisha",
+    "url": "https://www.tnu.in/job/academic-positions/",
+    "official_source": true
+  },
+  {
+    "id": "uem-group-recruitment",
+    "institution": "University of Engineering and Management, Kolkata",
+    "institution_type": "university",
+    "institution_sector": "private",
+    "location": "Kolkata",
+    "url": "https://recruitment.uem.edu.in/",
+    "official_source": true
+  },
+  {
+    "id": "shri-shikshayatan-college-vacancies",
+    "institution": "Shri Shikshayatan College",
+    "institution_type": "college",
+    "institution_sector": "private",
+    "location": "Kolkata",
+    "url": "https://shrishikshayatancollege.org/post-vacant/",
+    "official_source": true
+  },
+  {
+    "id": "jd-birla-institute-recruitment",
+    "institution": "J. D. Birla Institute",
+    "institution_type": "college",
+    "institution_sector": "private",
+    "location": "Kolkata",
+    "url": "https://www.jdbikolkata.ac.in/recruitment",
+    "official_source": true
+  }
+]

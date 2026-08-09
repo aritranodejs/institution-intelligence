@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — Institution Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        document.documentElement.setAttribute(
+          "data-theme",
+          localStorage.getItem("ii_theme") || "light"
+        );
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="mobile-bar" id="mobileBar">
+    <div class="brand">
+      <span class="brand-mark">II</span>
+      <div class="brand-name">Institution Intelligence</div>
+    </div>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu">Menu</button>
+  </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark">II</span>
+        <div>
+          <div class="brand-name">Institution Intelligence</div>
+          <div class="brand-sub">Teaching vacancy matcher</div>
+        </div>
+      </div>
+
+      <div class="user-chip" id="userChip"></div>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Theme: Light</button>
+
+      <nav class="nav">
+        <button type="button" class="nav-btn active" data-view="dashboard">Vacancies</button>
+        <button type="button" class="nav-btn" data-view="locations">Search Locations</button>
+        <button type="button" class="nav-btn" data-view="profile">My Qualification Profile</button>
+      </nav>
+
+      <section class="profile-summary" id="profileSummary">
+        <h3>MY PROFILE</h3>
+        <div id="profileSummaryBody" class="profile-summary-body">
+          <p class="muted">No profile saved yet.</p>
+        </div>
+        <button type="button" class="btn ghost" id="editProfileBtn">Edit Profile</button>
+      </section>
+
+      <button type="button" class="btn ghost" id="logoutBtn">Log out</button>
+
+      <p class="storage-note">
+        Each account has its own profile, CV parses, matches, and location preferences in MongoDB.
+      </p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Vacancies</h1>
+          <p class="lede" id="viewLede">
+            Discover teaching vacancies near your preferred locations and match them to your qualifications.
+          </p>
+        </div>
+        <div class="health" id="healthBadge">Checking services…</div>
+      </header>
+
+      <section id="view-dashboard" class="view">
+        <div class="location-banner" id="locationBanner"></div>
+        <div class="toolbar">
+          <div class="field grow">
+            <label for="searchQuery">Search</label>
+            <input id="searchQuery" type="search" placeholder="Subject, institution, position…" />
+          </div>
+          <div class="field grow">
+            <label for="locationOverride">Location filter (this search)</label>
+            <input id="locationOverride" type="text" placeholder="Leave blank to use your saved locations" />
+          </div>
+          <div class="field">
+            <label>Institution type</label>
+            <div class="chip-row" id="typeFilters">
+              <label class="chip"><input type="checkbox" value="school" checked /> School</label>
+              <label class="chip"><input type="checkbox" value="college" checked /> College</label>
+              <label class="chip"><input type="checkbox" value="university" checked /> University</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Institution ownership</label>
+            <div class="chip-row" id="sectorFilters">
+              <label class="chip"><input type="checkbox" value="government" checked /> Government</label>
+              <label class="chip"><input type="checkbox" value="private" checked /> Private</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="matchFilter">Qualification match</label>
+            <select id="matchFilter">
+              <option value="all">All</option>
+              <option value="strong">Strong Match</option>
+              <option value="possible">Possible Match</option>
+              <option value="not_matched">Not Matched</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="minScore">Minimum match score</label>
+            <input id="minScore" type="number" min="0" max="100" value="0" />
+          </div>
+          <div class="field grow">
+            <label for="tableFilter">Filter table</label>
+            <input id="tableFilter" type="search" placeholder="Filter loaded rows by institution, position, subject, location…" />
+          </div>
+          <div class="field">
+            <label for="tableLocationFilter">Filter by location (table)</label>
+            <input id="tableLocationFilter" type="search" placeholder="e.g. Kolkata / Budge Budge" />
+          </div>
+          <div class="toolbar-actions">
+            <label class="chip"><input type="checkbox" id="searchAnywhereToggle" /> Search anywhere</label>
+            <button type="button" class="btn" id="scrapeBtn">Search Vacancies</button>
+            <button type="button" class="btn primary" id="bestMatchesBtn">Show My Best Matches</button>
+            <button type="button" class="btn danger" id="clearVacanciesBtn">Clear stored vacancies</button>
+          </div>
+        </div>
+
+        <p class="disclaimer-banner">
+          Match scores measure <strong>qualification relevance</strong> only — not hiring probability or legal eligibility.
+          Always verify the official recruitment notification. Open <em>Source</em> to visit the original page.
+        </p>
+
+        <div class="table-wrap">
+          <table id="vacancyTable">
+            <thead>
+              <tr>
+                <th>Institution</th>
+                <th>Position</th>
+                <th>Subject</th>
+                <th>Deadline</th>
+                <th>Location</th>
+                <th>Qualification Match</th>
+                <th>Recommendation</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vacancyBody">
+              <tr><td colspan="8" class="empty">Run a search to load vacancies.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="detail-panel" id="detailPanel" hidden>
+          <div class="detail-head">
+            <h2 id="detailTitle">Match details</h2>
+            <button type="button" class="btn ghost" id="closeDetail">Close</button>
+          </div>
+          <div id="detailBody"></div>
+        </aside>
+      </section>
+
+      <section id="view-locations" class="view" hidden>
+        <div class="panel">
+          <h2>Where should we look for vacancies?</h2>
+          <p class="muted">
+            Location is the main filter. Pick exact localities
+            (Budge Budge, Maheshtala, Bawali, Bakrahat, …), whole regions, or type any custom place.
+            Selecting a small place does <strong>not</strong> auto-include all of Kolkata.
+          </p>
+          <form id="locationsForm" class="profile-form">
+            <label>Search / add places
+              <input id="locationSearchInput" type="search" placeholder="Type Budge Budge, Maheshtala, Bawali…" autocomplete="off" />
+            </label>
+            <div class="loc-add-row">
+              <button type="button" class="btn" id="addCustomLocationBtn">Add typed place</button>
+              <span class="muted small">Any village / municipality name works.</span>
+            </div>
+
+            <div class="selected-locs" id="selectedLocs"></div>
+
+            <label class="row-check">
+              <input type="checkbox" id="prefSearchAnywhere" />
+              Search anywhere (ignore location filter)
+            </label>
+
+            <div id="locationCatalog" class="location-catalog"></div>
+
+            <input type="hidden" id="preferredLocationsInput" />
+
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Save locations</button>
+              <span id="locationsStatus" class="muted"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-profile" class="view" hidden>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Upload CV</h2>
+          </div>
+          <p class="muted small">
+            Best accuracy: text PDF or DOCX. Scanned photos use OCR and need careful review.
+            Nothing is saved until you confirm and click Save Profile.
+          </p>
+          <div class="cv-upload-row">
+            <input type="file" id="cvFile" accept=".pdf,.docx,.png,.jpg,.jpeg,.webp" />
+            <button type="button" class="btn primary" id="parseCvBtn">Parse CV</button>
+            <span id="cvStatus" class="muted"></span>
+          </div>
+          <div id="cvReview" class="cv-review" hidden>
+            <div class="cv-meta" id="cvMeta"></div>
+            <div class="cv-summary" id="cvSummary" hidden></div>
+            <details>
+              <summary>Extracted text preview</summary>
+              <pre id="cvRawText" class="cv-raw"></pre>
+            </details>
+            <div class="form-actions" style="margin-top:0.8rem">
+              <button type="button" class="btn primary" id="applyCvBtn">Apply to form (review &amp; save after)</button>
+              <button type="button" class="btn ghost" id="dismissCvBtn">Dismiss</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Education</h2>
+              <button type="button" class="btn" id="addEducationBtn">Add qualification</button>
+            </div>
+            <div id="educationList"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Additional qualifications</h2>
+            <div class="add-grid" id="additionalGrid"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Experience</h2>
+            <p class="muted small">Industry experience is not treated as teaching experience.</p>
+            <div class="form-grid">
+              <label>Total experience (years)
+                <input name="total_years" type="number" min="0" step="0.5" value="0" />
+              </label>
+              <label>Teaching experience (years)
+                <input name="teaching_years" type="number" min="0" step="0.5" value="0" />
+              </label>
+              <label>Industry experience (years)
+                <input name="industry_years" type="number" min="0" step="0.5" value="0" />
+              </label>
+              <label>Relevant subject experience (years)
+                <input name="relevant_subject_years" type="number" min="0" step="0.5" value="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Save Profile</button>
+            <button type="button" class="btn ghost" id="clearProfileBtn">Clear profile</button>
+            <span id="saveStatus" class="muted"></span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <template id="eduRowTemplate">
+    <div class="edu-card">
+      <div class="edu-card-head">
+        <strong class="edu-label">Qualification</strong>
+        <button type="button" class="btn ghost danger remove-edu">Remove</button>
+      </div>
+      <div class="form-grid">
+        <label>Degree
+          <select name="degree">
+            <option>B.A.</option>
+            <option>B.Sc.</option>
+            <option>B.Com.</option>
+            <option>BCA</option>
+            <option>B.Tech</option>
+            <option>B.E.</option>
+            <option>M.A.</option>
+            <option>M.Sc.</option>
+            <option>M.Com.</option>
+            <option>MCA</option>
+            <option>M.Tech</option>
+            <option>M.E.</option>
+            <option>MBA</option>
+            <option>B.Ed</option>
+            <option>M.Ed</option>
+            <option>PhD</option>
+            <option>Diploma</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Custom degree (if Other)
+          <input name="degree_custom" type="text" placeholder="e.g. PG Diploma" />
+        </label>
+        <label>Subject
+          <input name="subject" type="text" placeholder="e.g. Computer Science" />
+        </label>
+        <label>Specialization
+          <input name="specialization" type="text" />
+        </label>
+        <label>Major
+          <input name="major" type="text" />
+        </label>
+        <label>Minor
+          <input name="minor" type="text" />
+        </label>
+        <label>Year
+          <input name="year" type="number" min="1950" max="2100" />
+        </label>
+        <label>Percentage
+          <input name="percentage" type="number" min="0" max="100" step="0.01" />
+        </label>
+      </div>
+    </div>
+  </template>
+
+  <script src="/js/auth.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

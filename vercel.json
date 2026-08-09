@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "installCommand": "cd api && npm install",
+  "builds": [
+    {
+      "src": "api/vercel-handler.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["api/**"]
+      }
+    },
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "api/vercel-handler.js" },
+    { "src": "/", "dest": "/frontend/index.html" },
+    { "src": "/(.*)", "dest": "/frontend/$1" }
+  ]
+}
